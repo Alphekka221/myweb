@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f4ef" />
+  <title>用一个隐藏层，学会 XOR</title>
+  <style>
+    :root {
+      --paper: #f5f4ef;
+      --ink: #20231f;
+      --muted: #72766e;
+      --line: #d9d9d0;
+      --green: #335f4b;
+      --green-soft: #e0e9e1;
+      --orange: #bd653c;
+      --orange-soft: #f3e3d7;
+      --card: #fffefa;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --serif: "Iowan Old Style", "Noto Serif SC", "Songti SC", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+    .page { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+    .brand { color: var(--green); font-weight: 700; letter-spacing: .03em; }
+    .hero { padding: 74px 0 58px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--orange); font: 700 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font: 500 clamp(40px, 6vw, 68px)/1.13 var(--serif); letter-spacing: -.04em; margin: 17px 0 20px; }
+    .hero p { color: #565b54; max-width: 570px; font-size: 16px; margin: 0; }
+    .hero em { color: var(--green); font-style: normal; font-weight: 700; }
+    .hero-art { background: #e9e8df; padding: 20px; border: 1px solid #d6d6cb; transform: rotate(1deg); }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+    .hero-art figcaption { color: var(--muted); font: 11px var(--mono); padding: 12px 2px 0; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 27px; }
+    .tag { border: 1px solid var(--line); color: #555b53; padding: 5px 10px; border-radius: 99px; font: 11px var(--mono); }
+    main { padding-bottom: 75px; }
+    .section-head { display: flex; align-items: baseline; gap: 16px; margin: 54px 0 20px; }
+    .section-head .num { font: 13px var(--mono); color: var(--orange); }
+    h2 { font: 500 28px var(--serif); margin: 0; }
+    .lead { color: var(--muted); margin: -8px 0 22px 35px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); padding: 22px; }
+    .card h3 { font-size: 14px; margin: 0 0 14px; }
+    .card p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .network { width: 100%; height: auto; display: block; background: #faf9f4; }
+    .network text { font-family: var(--mono); fill: #50564e; font-size: 12px; }
+    .network .layer-label { fill: var(--muted); font-size: 10px; }
+    .weights { stroke: #aeb7a9; stroke-width: 1.5; }
+    .weights.warm { stroke: #d6a48b; }
+    .node { fill: #fffefa; stroke: var(--green); stroke-width: 2; }
+    .node.output { fill: var(--green); }
+    .node.output + text { fill: white; }
+    .xor-table { width: 100%; border-collapse: collapse; font: 13px var(--mono); }
+    .xor-table th, .xor-table td { text-align: left; border-bottom: 1px solid #e9e8e0; padding: 10px 7px; }
+    .xor-table th { color: var(--muted); font: 11px var(--mono); }
+    .pill { display: inline-block; min-width: 35px; text-align: center; border-radius: 20px; padding: 2px 8px; }
+    .pill.ok { color: var(--green); background: var(--green-soft); }
+    .pill.no { color: var(--orange); background: var(--orange-soft); }
+    .viz-card { background: var(--card); border: 1px solid var(--line); padding: 20px; }
+    .viz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; }
+    .viz-top h3 { margin: 0; font-size: 14px; }
+    button { border: 1px solid var(--green); background: var(--green); color: white; padding: 8px 14px; cursor: pointer; font: inherit; font-size: 12px; }
+    button:hover { background: #244938; }
+    #plot { width: 100%; display: block; background: #faf9f4; border: 1px solid #eeede6; }
+    .legend { display: flex; gap: 18px; color: var(--muted); font-size: 12px; margin-top: 11px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--green); }
+    .legend span:last-child::before { background: var(--orange); }
+    .code { background: #222923; color: #e6eee7; overflow: auto; padding: 20px; font: 12px/1.8 var(--mono); }
+    .code .comment { color: #91a994; }
+    .code .key { color: #e0ad7c; }
+    .note { border-left: 3px solid var(--orange); padding: 4px 0 4px 16px; color: #5b5f58; font-size: 13px; margin-top: 18px; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 35px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; font: 11px var(--mono); }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 28px; } .hero-art { max-width: 470px; } .grid { grid-template-columns: 1fr; } .section-head { margin-top: 42px; } footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><span class="brand">人工智能概论 · 第二次作业</span><span>MLP / 参数学习 / 可视化</span></header>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A small network, a nonlinear boundary</div>
+        <h1>用一个隐藏层，<br>学会 XOR。</h1>
+        <p>单条直线无法把 XOR 的两类点分开。加入两个隐藏节点后，网络可以组合出非线性决策边界；通过反向传播，它会从预测误差中逐步调整参数。</p>
+        <div class="meta"><span class="tag">2 → 2 → 1</span><span class="tag">Sigmoid</span><span class="tag">Backpropagation</span><span class="tag">10,000 steps</span></div>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 420 230" role="img" aria-label="XOR 数据点分布">
+          <rect x="0" y="0" width="420" height="230" fill="#f7f6ef"/>
+          <path d="M55 20V195H390M55 108H390M220 20V195" stroke="#deded5" stroke-width="1"/>
+          <text x="45" y="216" font-size="11" fill="#777">0</text><text x="378" y="216" font-size="11" fill="#777">1</text>
+          <text x="30" y="194" font-size="11" fill="#777">0</text><text x="30" y="31" font-size="11" fill="#777">1</text>
+          <circle cx="65" cy="185" r="9" fill="#335f4b"/><circle cx="375" cy="30" r="9" fill="#335f4b"/>
+          <circle cx="65" cy="30" r="9" fill="#bd653c"/><circle cx="375" cy="185" r="9" fill="#bd653c"/>
+          <text x="78" y="183" font-size="12" fill="#335f4b">0</text><text x="345" y="26" font-size="12" fill="#335f4b">0</text>
+          <text x="78" y="28" font-size="12" fill="#bd653c">1</text><text x="345" y="182" font-size="12" fill="#bd653c">1</text>
+          <text x="194" y="222" font-size="11" fill="#777">x₁</text><text x="38" y="112" font-size="11" fill="#777">x₂</text>
+        </svg>
+        <figcaption>FIG 01 — XOR 的四个输入组合；同一类别位于对角位置。</figcaption>
+      </figure>
+    </section>
+    <main>
+      <div class="section-head"><span class="num">01</span><h2>网络如何连接</h2></div>
+      <p class="lead">前向传播产生预测，反向传播根据误差更新权重与偏置。</p>
+      <div class="grid">
+        <article class="card">
+          <h3>一个简单的多层感知机</h3>
+          <svg class="network" viewBox="0 0 520 245" role="img" aria-label="输入层、隐藏层和输出层结构图">
+            <text class="layer-label" x="35" y="25">输入层</text><text class="layer-label" x="207" y="25">隐藏层</text><text class="layer-label" x="402" y="25">输出层</text>
+            <g class="weights"><path d="M92 75L232 70M92 75L232 175M92 175L232 70M92 175L232 175M267 70L415 122M267 175L415 122"/></g>
+            <g><circle class="node" cx="75" cy="75" r="22"/><text x="68" y="80">x₁</text><circle class="node" cx="75" cy="175" r="22"/><text x="68" y="180">x₂</text>
+            <circle class="node" cx="250" cy="70" r="22"/><text x="243" y="75">h₁</text><circle class="node" cx="250" cy="175" r="22"/><text x="243" y="180">h₂</text>
+            <circle class="node output" cx="435" cy="122" r="23"/><text x="428" y="127" fill="white">ŷ</text></g>
+            <text x="127" y="60" font-size="10">W₁, b₁</text><text x="323" y="101" font-size="10">W₂, b₂</text>
+          </svg>
+          <p>隐藏层把二维输入映射到新的表示空间，输出层再据此给出 0 或 1 的概率。</p>
+        </article>
+        <article class="card">
+          <h3>训练后的四组预测</h3>
+          <table class="xor-table"><thead><tr><th>输入</th><th>目标</th><th>预测概率</th><th>分类</th></tr></thead><tbody>
+            <tr><td>[0, 0]</td><td>0</td><td>0.038</td><td><span class="pill ok">正确</span></td></tr>
+            <tr><td>[0, 1]</td><td>1</td><td>0.956</td><td><span class="pill ok">正确</span></td></tr>
+            <tr><td>[1, 0]</td><td>1</td><td>0.955</td><td><span class="pill ok">正确</span></td></tr>
+            <tr><td>[1, 1]</td><td>0</td><td>0.058</td><td><span class="pill ok">正确</span></td></tr>
+          </tbody></table>
+          <p>截图中的运行结果：四个样本均分类正确，概率与目标类别一致。</p>
+        </article>
+      </div>
+      <div class="section-head"><span class="num">02</span><h2>看见分类边界</h2></div>
+      <p class="lead">背景颜色表示模型输出概率；拖动滑块改变阈值，观察分类区域如何变化。</p>
+      <div class="viz-card">
+        <div class="viz-top"><h3>XOR 决策区域示意</h3><button id="replay">重新播放训练</button></div>
+        <canvas id="plot" width="900" height="430" aria-label="XOR 决策边界图"></canvas>
+        <div class="legend"><span>类别 0 概率较高</span><span>类别 1 概率较高</span></div>
+        <div class="viz-top" style="margin:18px 0 0"><label for="threshold">分类阈值：<strong id="thresholdText">0.50</strong></label><input id="threshold" type="range" min="0.2" max="0.8" step="0.01" value="0.5" style="accent-color:#335f4b"></div>
+      </div>
+      <div class="section-head"><span class="num">03</span><h2>参数如何学习</h2></div>
+      <p class="lead">下面是与截图思路对应的核心步骤：先计算预测，再把误差传回隐藏层更新参数。</p>
+      <div class="grid">
+        <div class="code"><span class="comment"># 前向传播</span><br>hidden = sigmoid(X @ W1 + b1)<br>pred = sigmoid(hidden @ W2 + b2)<br><br><span class="comment"># 反向传播</span><br>error_out = pred - y<br>grad_out = error_out * pred * (1 - pred)<br>error_hidden = grad_out @ W2.T<br>grad_hidden = error_hidden * hidden * (1 - hidden)<br><br><span class="comment"># 按学习率更新参数</span><br>W2 -= lr * (hidden.T @ grad_out) / len(X)<br>W1 -= lr * (X.T @ grad_hidden) / len(X)</div>
+        <div class="card">
+          <h3>本次作业完成了什么</h3>
+          <p>✓ 用 2 个输入节点、2 个隐藏节点和 1 个输出节点搭建 MLP</p>
+          <p>✓ 使用 Sigmoid 激活函数与反向传播更新参数</p>
+          <p>✓ 在 XOR 数据上完成训练，截图结果四类全对</p>
+          <p>✓ 用网页图示网络结构和非线性分类效果</p>
+          <div class="note">判断：按老师消息中“MLP 学习参数的实现和可视化”的要求，代码方向符合。网页中的决策区域为依据截图预测结果绘制的示意，非原 Python 模型的逐点采样图；建议交作业时附上原运行截图或嵌入实际训练模型结果。</div>
+        </div>
+      </div>
+    </main>
+    <footer><span>人工智能概论 · MLP 实验展示</span><span>隐藏层让 XOR 可分</span></footer>
+  </div>
+  <script>
+    const canvas = document.getElementById('plot');
+    const ctx = canvas.getContext('2d');
+    const threshold = document.getElementById('threshold');
+    const thresholdText = document.getElementById('thresholdText');
+    const points = [[0,0,0],[0,1,1],[1,0,1],[1,1,0]];
+    let progress = 1;
+    function draw() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const pad = 54, pw = w - pad * 2, ph = h - pad * 2;
+      const cutoff = Number(threshold.value);
+      const cell = 6;
+      for (let py = 0; py < ph; py += cell) for (let px = 0; px < pw; px += cell) {
+        const x = px / pw, y = 1 - py / ph;
+        // 平滑的 XOR 概率示意，逐渐显现代表训练过程
+        const raw = 0.5 + 0.48 * ((1 - 2*x) * (1 - 2*y));
+        const p = 0.5 + (raw - 0.5) * progress;
+        const isOne = p >= cutoff;
+        ctx.fillStyle = isOne ? 'rgba(189,101,60,.28)' : 'rgba(51,95,75,.25)';
+        ctx.fillRect(pad + px, pad + py, cell + 1, cell + 1);
+      }
+      ctx.strokeStyle = '#858a80'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, h-pad); ctx.lineTo(w-pad, h-pad); ctx.stroke();
+      ctx.fillStyle = '#666d64'; ctx.font = '14px monospace'; ctx.fillText('x₂', 18, pad+5); ctx.fillText('x₁', w-pad-5, h-15);
+      points.forEach(([x,y,label]) => {
+        const cx = pad + x * pw, cy = pad + (1-y) * ph;
+        ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI*2); ctx.fillStyle = label ? '#bd653c' : '#335f4b'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#fffefa'; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, cx, cy);
+      });
+    }
+    threshold.addEventListener('input', () => { thresholdText.textContent = Number(threshold.value).toFixed(2); draw(); });
+    document.getElementById('replay').addEventListener('click', () => {
+      progress = 0; draw();
+      const start = performance.now();
+      function animate(now) { progress = Math.min(1, (now-start)/1400); draw(); if (progress < 1) requestAnimationFrame(animate); }
+      requestAnimationFrame(animate);
+    });
+    draw();
+  </script>
+</body>
+</html>
