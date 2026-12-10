@@ -1,14 +1,425 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 如何学会作诗？｜Alphekka</title><style>
-:root{--bg:#fbf6f8;--ink:#49333d;--muted:#806d77;--pink:#b45f7a;--soft:#f4dfe7;--pale:#fbf0f4;--line:#ead8df;--accent:#d98a9d;--night:#201d2b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}.nav{height:62px;padding:0 6vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff9}.nav a{text-decoration:none;color:var(--muted);font-size:.9rem}.brand{font-weight:800;color:var(--pink)!important;letter-spacing:.1em}.links{display:flex;gap:20px}.hero{padding:62px 8vw;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:radial-gradient(circle at 84% 43%,#f2dfe7 0 16%,transparent 16.2%),linear-gradient(110deg,#fbf6f8 55%,#f4e8ed 55%)}.kicker{font-size:.8rem;color:var(--pink);font-weight:800;letter-spacing:.15em}.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.08;margin:14px 0}.hero p,.lead{color:var(--muted);max-width:800px}.heroart{height:260px;display:grid;place-items:center}.orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4f4,#d4a0b5 52%,#79647e);box-shadow:0 0 55px #b45f7a55;position:relative}.orb:after{content:"";position:absolute;width:240px;height:65px;border:1px solid #b45f7a88;border-radius:50%;left:-30px;top:55px;transform:rotate(-20deg)}.wrap{max-width:1080px;margin:auto;padding:10px 24px 60px}.section{padding:48px 0;border-top:1px solid var(--line)}.head{display:grid;grid-template-columns:72px 1fr;gap:12px;margin-bottom:23px}.idx{color:var(--pink);font-size:.82rem;font-weight:800;padding-top:8px}.section h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;margin:0 0 10px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px}.card b{color:var(--pink);font-size:1.3rem}.card h3{margin:5px 0}.card p{color:var(--muted);font-size:.92rem;margin:0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px}.vec{display:inline-flex;gap:4px;margin:7px 0}.vec i{font-style:normal;background:#f4dfe7;border-radius:5px;padding:3px 6px;color:#7d3e58}.demo{background:#f2e7eb;padding:20px;border-radius:15px;margin-top:16px}.switches{display:flex;gap:8px;margin:12px 0}.switches button,.quiz button{background:white;border:1px solid #dfc8d2;border-radius:99px;padding:8px 13px;cursor:pointer;color:var(--ink)}.switches button.active{background:var(--pink);color:white}.dots{min-height:42px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dot{background:white;padding:6px 12px;border-radius:9px;color:#76485b}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flow .card{border-top:3px solid var(--accent)}.callout{padding:17px 20px;background:var(--pale);border-left:4px solid var(--pink);margin:18px 0;color:#694e5b}.lab{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;background:var(--night);color:#fff;padding:25px;border-radius:18px}.lab p{color:#d1c4ce}.lab input{padding:10px;border:0;border-radius:8px;width:100%;margin:6px 0 12px}.lab button{padding:9px 15px;border:0;border-radius:99px;background:#e7a9bd;color:#422939;cursor:pointer}.poem{white-space:pre-line;background:#fbf6f8;color:var(--ink);border-radius:12px;padding:22px;min-height:180px;display:flex;align-items:center;line-height:2}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quiz{padding:20px;background:white;border:1px solid var(--line);border-radius:14px;margin-top:18px}#feed{color:var(--pink);font-weight:700}.back{display:inline-block;color:var(--pink);margin:8px 0 25px;text-decoration:none}.foot{text-align:center;padding:24px;background:#f2e8ec;color:var(--muted);font-size:.85rem}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:45px 7vw}.heroart{height:190px}.cards,.flow,.tri{grid-template-columns:1fr 1fr}.compare,.lab,.debate{grid-template-columns:1fr}.links{gap:9px}.links a{font-size:.76rem}.head{grid-template-columns:48px 1fr}}@media(max-width:460px){.cards,.flow,.tri{grid-template-columns:1fr}.nav{padding:0 4vw}.links a:first-child{display:none}}
-</style></head><body><header class="nav"><span class="brand">✳ ALPHEKKA · AI POET</span><nav class="links"><a href="#embedding">向量</a><a href="#generation">生成</a><a href="#scenes">应用</a><a href="#debate">讨论</a></nav></header><section class="hero"><div><div class="kicker">作业 03 · 人工智能应用</div><h1>机器会写诗吗？</h1><p>从文字变成数字，到模型预测下一个 token，再到诗句诞生。一起拆开人工智能诗人的创作过程，看看它能应用在哪里，又有哪些问题值得继续讨论。</p><a class="back" href="#embedding">开始学习 ↓</a></div><div class="heroart"><div class="orb"></div></div></section><main class="wrap">
-<section class="section"><div class="head"><div class="idx">路线</div><div><h2>诗句是怎样生成的？</h2><p class="lead">一个简化流程：文本先切成 token，转换为向量；模型学习上下文规律，然后一步步预测后续 token。</p></div></div><div class="flow"><article class="card"><b>01</b><h3>切分 Token</h3><p>句子被拆成词元，可能是一个字、一个词或词的一部分。</p></article><article class="card"><b>02</b><h3>映射 Embedding</h3><p>每个词元从可学习的向量表中取得一串数字表示。</p></article><article class="card"><b>03</b><h3>理解上下文</h3><p>Transformer 的注意力机制让模型参考前文不同位置的信息。</p></article><article class="card"><b>04</b><h3>预测下一词元</h3><p>模型计算候选 token 的分数，选出一个接上，再重复直到停笔。</p></article></div></section>
-<section class="section" id="embedding"><div class="head"><div class="idx">01 / 向量</div><div><h2>One-hot 与 Embedding</h2><p class="lead">假设词典只有“风、雨、云、猫、诗”五个词。</p></div></div><div class="compare"><article class="box"><h3>One-hot：只说明身份</h3><p>每个词用和词表一样长的向量，只有一个位置为 1，其他都是 0。</p><div>风　<span class="vec"><i>1</i><i>0</i><i>0</i><i>0</i><i>0</i></span></div><div>雨　<span class="vec"><i>0</i><i>1</i><i>0</i><i>0</i><i>0</i></span></div><p>它能区分词，但“风”和“雨”看起来并不比“风”和“猫”更相近；词表很大时还会很稀疏。</p></article><article class="box"><h3>Embedding：学习数字坐标</h3><p>词元编号用来查表，取出一组可学习向量。下面数字只是示意。</p><div>风　<span class="vec"><i>0.8</i><i>0.2</i><i>−0.1</i></span></div><div>雨　<span class="vec"><i>0.7</i><i>0.3</i><i>0.0</i></span></div><div>猫　<span class="vec"><i>−0.2</i><i>0.9</i><i>0.6</i></span></div><p>训练中模型会调整向量，让表示适合预测任务；相似语境里的词可能学到相近的表示。</p></article></div><div class="callout"><b>训练时发生什么？</b>模型从文本中反复练习“给定前文，预测下一个 token”。它把自己的预测和真实后文比较，再通过反向传播调整参数。如此重复很多次，模型学到语言中常见的搭配、结构与关联。这是统计模式的学习，不等于人类亲身体验。</div><div class="demo"><b>互动：哪些词可能更接近？</b><div class="switches"><button class="active" data-k="n">自然意象</button><button data-k="e">情绪词</button><button data-k="x">混合词</button></div><div class="dots" id="dots"></div><small>位置仅为二维示意；真实向量通常有数百或更多维度。</small></div></section>
-<section class="section" id="generation"><div class="head"><div class="idx">02 / 生成</div><div><h2>不是一次写出整首诗</h2><p class="lead">给定提示后，模型一次预测一个 token，并把新内容接回上下文。</p></div></div><div class="cards"><article class="card"><b>A</b><h3>提示</h3><p>“写一首关于春风的短诗”设定主题和方向。</p></article><article class="card"><b>B</b><h3>计算概率</h3><p>“春风吹过……”后面可能有“田野”“窗前”“云朵”等候选。</p></article><article class="card"><b>C</b><h3>选择并续写</h3><p>选出的词成为新上下文，再继续预测后面的词。</p></article><article class="card"><b>D</b><h3>停笔与修改</h3><p>达到结束条件后停止，人可以挑选、重写和编辑。</p></article></div><div class="callout"><b>温度与采样：</b>生成设置可以让选择更稳定或更多样。随机性高不代表质量更好；流畅也不代表内容准确、有独特经验。</div><div class="lab"><div><h3>小小诗歌实验室</h3><p>输入一个意象，观察主题如何进入短诗。此处使用词库与句式模板组合，不是神经网络生成器，只是帮助理解输入与输出关系的课堂演示。</p><label for="topic">输入意象</label><input id="topic" value="月光" maxlength="10"><button id="make">生成短诗</button></div><div class="poem" id="poem">月光把安静，放进窗边的杯子
-一阵风经过，带来远方的回声
-我沿着没有名字的小路慢慢走
-把一句没说完的话，留给明天</div></div></section>
-<section class="section" id="scenes"><div class="head"><div class="idx">03 / 应用</div><div><h2>人工智能诗人的应用场景</h2><p class="lead">下面不只列出“用在哪里”，也拆开看看每种场景里，人怎样给任务、AI怎样参与，以及结果怎样被审核和使用。</p></div></div><div class="tri"><article class="card"><h3>写作卡壳时：灵感搭档</h3><p><b>怎么用：</b>写作者输入主题、想要的情绪、诗歌长度和已有句子；AI给出几种开头、意象或押韵方向；作者比较后挑选、删改，再写成自己的版本。<br><b>产出：</b>一份经过作者筛选和改写的草稿。</p></article><article class="card"><h3>生日或毕业：个性化祝福</h3><p><b>怎么用：</b>使用者提供对象称呼、共同经历、祝福重点和语气；AI先生成短诗草稿；本人检查事实、补进真实细节，改掉不符合关系的套话。<br><b>产出：</b>用于贺卡、纪念册或活动致辞的定制诗句。</p></article><article class="card"><h3>课堂上：比较与修改</h3><p><b>怎么用：</b>教师给全班同一主题，学生分别要求AI写不同风格；大家标出意象、节奏和重复表达，再改变一个提示条件重新生成；最后说明自己保留或删改了什么。<br><b>产出：</b>一份比较记录或经过重写的练习诗，而不是直接照交AI答案。</p></article><article class="card"><h3>展览或活动：观众共创</h3><p><b>怎么用：</b>观众在屏幕输入一个词，选择情绪或诗歌形式；系统把选项组合成提示发给生成模型；生成后进行内容筛查，再投屏展示，观众可继续换词重写。<br><b>产出：</b>可参与、可反复变化的现场诗句体验。</p></article><article class="card"><h3>歌曲、短片或游戏：文字素材</h3><p><b>怎么用：</b>创作者描述画面、角色、时长和情绪，请AI提供歌词、旁白或场景诗句；再按画面节奏删字、调整停顿并试读，最后由创作团队决定采用哪些句子。<br><b>产出：</b>融入歌曲、影像、游戏文本的人工筛选稿。</p></article><article class="card"><h3>诗歌翻译：备选表达</h3><p><b>怎么用：</b>译者提供原诗、背景和希望保留的意象，请AI给出几种译法；双语编辑逐句核对含义、文化联想、语气与节奏，选取或重写合适表达。<br><b>产出：</b>由译者把关的翻译版本，而不是未经检查的自动直译。</p></article></div><div class="callout"><b>边界说明：</b>上述场景指接入语言模型并配有相应流程的应用。网页里的小诗歌实验室是本地词库与模板演示，并没有连接真实生成模型。实际使用时要检查隐私、偏见、内容安全、训练材料、署名与版权，并遵守课堂或发布平台的规则。</div></section>
-<section class="section" id="debate"><div class="head"><div class="idx">04 / 思考</div><div><h2>它会取代现代诗人吗？</h2><p class="lead">AI作诗让人们重新讨论作者、创作和诗的价值。</p></div></div><div class="compare"><article class="box"><h3>为什么有人担心？</h3><p>AI能快速生成流畅文字，可能影响创作者的工作与报酬；训练文本来源、模仿风格、署名和版权都值得讨论。</p></article><article class="box"><h3>为什么有人认为不能简单替代？</h3><p>诗也连接个人经历、时代处境和读者回应。AI可以协助组织语言，但流畅表达和真实经验不是同一件事。</p></article></div><div class="callout">我们熟悉古代和近代诗人，却常觉得现代诗离自己很远。AI作诗的热议能不能成为重新发现现代诗的入口？一首诗最打动人的部分，能被数字完整表示吗？</div><div class="quiz"><b>小测：Embedding 的主要作用是什么？</b><br><button data-a="n">给每个词一个互不相关的唯一编号</button> <button data-a="y">把词映射成可学习的向量表示</button><div id="feed"></div></div></section></main><footer class="foot">Alphekka · 课程作业宇宙 · 数值与概率均为教学示意。<br></footer><script>
-const D={n:['风','雨','云','河','山'],e:['喜悦','快乐','忧伤','孤独','平静'],x:['春天','温柔','河流','记忆','远方']};function draw(k){document.querySelector('#dots').innerHTML=D[k].map((w,i)=>`<span class="dot" style="transform:translate(${(i%3-1)*8}px,${(i%2?1:-1)*4}px)">${w}</span>`).join('')}draw('n');document.querySelectorAll('.switches button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switches button').forEach(x=>x.classList.remove('active'));b.classList.add('active');draw(b.dataset.k)});const lines=['把清晨折成一只安静的纸船','风经过窗台，留下没有署名的信','远处的灯火像迟到很久的回答','我沿着微光往前走，听见时间经过','一片云停下脚步，陪影子等天亮','没有说出口的话，在夜色里发芽','树梢摇晃，把星星还给天空','我把今天收好，放进明天的口袋'];document.querySelector('#make').onclick=()=>{let t=document.querySelector('#topic').value.trim()||'远方',i=Math.floor(Math.random()*5),a=[0,1,2,3].map(j=>lines[(i+j*2)%lines.length].replace(/清晨|窗台|远处|微光|云|夜色|树梢|今天/g,t));document.querySelector('#poem').textContent=a.join('\n')};document.querySelectorAll('.quiz button').forEach(b=>b.onclick=()=>document.querySelector('#feed').textContent=b.dataset.a==='y'?'答对了：向量是可学习的数字表示，并非情感标签。':'再想想，关键是让数字表示可以随训练调整。');</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 如何学会作诗？｜Alphekka</title>
+<style>
+/* ============================================================
+   AI POET · Dreamcore Edition
+   复古梦幻 / 梦核 · 柔雾 · 微恐 · 与主页红黑风格无关
+   ============================================================ */
+:root{
+  --cream:#f7f2ec;
+  --paper:#fffaf4;
+  --mist:#dfe4ec;
+  --lav:#c9c2dd;
+  --blue:#a9bfd4;
+  --pink:#e7c6cf;
+  --ink:#4a4657;
+  --ink-soft:#7c768a;
+  --glow:#fff6d8;
+  --line:rgba(122,112,140,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%,rgba(231,198,207,.55),transparent 42%),
+    radial-gradient(circle at 82% 28%,rgba(169,191,212,.45),transparent 46%),
+    radial-gradient(circle at 50% 80%,rgba(201,194,221,.35),transparent 55%),
+    linear-gradient(160deg,#f3eef0 0%,#eef1f5 45%,#f6f0ea 100%);
+  background-attachment:fixed;
+  line-height:1.85;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
 
+/* 柔雾颗粒 + 光晕 */
+.grain{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.12;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bloom{
+  position:fixed;width:70vw;height:70vw;max-width:900px;max-height:900px;
+  left:50%;top:36%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,250,228,.5),rgba(255,240,230,.12) 45%,transparent 70%);
+  filter:blur(20px);animation:breathe 12s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
 
+.serif{font-family:Georgia,"Songti SC","Times New Roman",serif}
+.hand{font-family:"Segoe Script","Bradley Hand","STKaiti","KaiTi",cursive}
+
+/* ---------- 导航 ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,5vw,70px);
+  background:rgba(247,242,236,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-family:Georgia,serif;font-style:italic;font-size:20px;letter-spacing:1px;color:#6b6478}
+.brand b{font-style:normal;color:#9a8fb0}
+.nav-links{display:flex;gap:clamp(14px,2.5vw,30px);font-size:13px;color:var(--ink-soft)}
+.nav-links a{transition:color .25s}
+.nav-links a:hover{color:#8a7ba6}
+
+/* ---------- 通用容器 ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+section{position:relative;z-index:2}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:-8%;z-index:-2;
+  background:url("dreamcore/moon-door.png") center/cover no-repeat;
+  filter:blur(2px) saturate(.82) brightness(1.04);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{0%{transform:scale(1.05) translateY(0)}100%{transform:scale(1.12) translateY(-2%)}}
+.hero-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(247,242,236,.35),rgba(247,242,236,.62) 60%,rgba(243,238,240,.9))}
+
+.hero .eyebrow{font-family:Georgia,serif;font-style:italic;letter-spacing:3px;font-size:13px;color:#847b96;margin-bottom:22px}
+.hero h1{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:clamp(50px,9vw,104px);line-height:1.05;letter-spacing:-1px;color:#5c5569;text-shadow:0 2px 30px rgba(255,255,255,.9)}
+.hero h1 span{display:block;font-style:italic;color:#9b86a8}
+.hero .sub{margin:24px auto 0;max-width:560px;font-size:16px;color:#6d6679;line-height:1.9}
+.hero .cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:36px;
+  padding:13px 28px;border:1px solid rgba(122,112,140,.4);border-radius:40px;
+  font-family:Georgia,serif;font-style:italic;font-size:15px;color:#6a6278;
+  background:rgba(255,255,255,.4);transition:all .3s;
+}
+.hero .cta:hover{background:rgba(255,255,255,.75);transform:translateY(-3px);box-shadow:0 8px 24px rgba(140,125,165,.2)}
+.hero .scroll{margin-top:40px;font-family:Georgia,serif;font-style:italic;font-size:12px;letter-spacing:2px;color:#8c8399;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* 区块通用 */
+.block{padding:96px 0}
+.block-head{margin-bottom:42px;text-align:center}
+.block-head .idx{font-family:Georgia,serif;font-style:italic;font-size:13px;letter-spacing:3px;color:#a296b2}
+.block-head h2{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:clamp(34px,5vw,54px);color:#5d566b;margin:10px 0 12px}
+.block-head .lead{color:var(--ink-soft);font-size:15px;max-width:600px;margin:0 auto}
+
+/* 玻璃卡片 */
+.glass{
+  background:rgba(255,250,244,.62);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 12px 40px rgba(120,110,140,.10),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:18px;
+}
+.pad{padding:32px 34px}
+
+/* 路线四步 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{text-align:center;padding:28px 18px;border-radius:18px;transition:transform .35s,box-shadow .35s}
+.step:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(140,125,165,.18)}
+.step .n{font-family:Georgia,serif;font-style:italic;font-size:32px;color:#b3a2c2;line-height:1}
+.step h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:19px;color:#5d566b;margin:14px 0 8px}
+.step p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+
+/* 向量区 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.vec-card{padding:32px}
+.vec-card h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:24px;color:#5d566b;margin-bottom:14px}
+.vec-card p{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
+.vec-row{display:flex;align-items:center;gap:14px;font-family:"Courier New",monospace;font-size:14px;color:#6b6478;margin:8px 0}
+.vec-row b{font-family:Georgia,serif;font-weight:400;font-size:17px;color:#7b6f8e;width:38px}
+.vec-row span{padding:4px 10px;background:rgba(201,194,221,.28);border-radius:8px}
+.note{margin-top:20px;padding:18px 20px;border-left:3px solid #cbb9d6;background:rgba(231,198,207,.22);border-radius:0 12px 12px 0;font-size:14px;color:#6b6478}
+.note b{color:#7d6e90}
+
+/* 标签互动 */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}
+.tab{padding:8px 18px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.5);font-size:13px;color:var(--ink-soft);cursor:pointer;transition:all .25s}
+.tab.active{background:#cbb9d6;color:#fff;border-color:#cbb9d6}
+.cloud{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;min-height:60px;align-items:center}
+.cloud span{font-family:Georgia,serif;font-style:italic;padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.55);color:#736b82;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.hint{text-align:center;font-size:12px;color:#9a92a5;margin-top:12px;font-style:italic}
+
+/* 生成四步 A-D */
+.gen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gen-card{padding:26px 20px;text-align:center;border-radius:16px;position:relative}
+.gen-card .letter{font-family:Georgia,serif;font-style:italic;font-size:30px;color:#b8a7c8}
+.gen-card h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:18px;color:#5d566b;margin:10px 0 8px}
+.gen-card p{font-size:13px;color:var(--ink-soft)}
+.gen-arrow{text-align:center;color:#b3a7c2;font-size:20px;margin:14px 0}
+
+/* 诗歌实验室 */
+.lab{padding:38px;text-align:center;position:relative;overflow:hidden}
+.lab::before{content:"";position:absolute;inset:0;background:url("dreamcore/eye-cloud.png") center/cover no-repeat;opacity:.14;mix-blend-mode:multiply;pointer-events:none}
+.lab h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:26px;color:#5d566b;margin-bottom:10px;position:relative}
+.lab .desc{font-size:13px;color:var(--ink-soft);margin-bottom:22px;position:relative}
+.lab-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.lab input{
+  padding:12px 18px;border:1px solid var(--line);border-radius:30px;
+  background:rgba(255,255,255,.7);font-size:14px;color:var(--ink);width:260px;outline:none;
+}
+.lab input:focus{border-color:#c2b0d2;box-shadow:0 0 0 3px rgba(194,176,210,.2)}
+.lab button{
+  padding:12px 24px;border:none;border-radius:30px;background:#c2b0d2;color:#fff;
+  font-family:Georgia,serif;font-style:italic;font-size:14px;cursor:pointer;transition:all .25s;
+}
+.lab button:hover{background:#ac97c0;transform:translateY(-2px)}
+.poem{
+  margin-top:26px;font-family:"STKaiti","KaiTi",Georgia,serif;font-size:20px;
+  line-height:2;color:#6b6479;position:relative;
+}
+.poem p{opacity:0;transform:translateY(10px);animation:reveal .8s forwards}
+.poem p:nth-child(1){animation-delay:.1s}
+.poem p:nth-child(2){animation-delay:.5s}
+.poem p:nth-child(3){animation-delay:.9s}
+.poem p:nth-child(4){animation-delay:1.3s}
+@keyframes reveal{to{opacity:1;transform:none}}
+
+/* 应用场景 */
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scene{padding:26px;border-radius:16px;transition:transform .35s}
+.scene:hover{transform:translateY(-6px)}
+.scene .ic{font-size:24px;color:#b8a3c6}
+.scene h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:19px;color:#5d566b;margin:10px 0}
+.scene p{font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.scene .out{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:#8a7fa0;font-style:italic}
+
+/* 讨论 */
+.debate .glass{padding:36px}
+.debate h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:22px;color:#5d566b;margin-bottom:12px}
+.debate p{font-size:15px;color:var(--ink-soft);margin-bottom:16px}
+.debate .big{font-family:Georgia,"Songti SC",serif;font-size:clamp(22px,3vw,32px);color:#6b6079;line-height:1.6;text-align:center;padding:20px 0;font-style:italic}
+.quiz{margin-top:24px;padding:22px 26px;background:rgba(231,198,207,.25);border-radius:14px}
+.quiz p{font-weight:600;color:#6b6478;margin-bottom:12px}
+.quiz label{display:block;padding:8px 0;font-size:14px;color:var(--ink-soft);cursor:pointer}
+.quiz input{margin-right:10px;accent-color:#b49fc6}
+
+/* 插画间隔带 */
+.interlude{height:340px;position:relative;overflow:hidden;border-radius:22px;margin:40px auto;max-width:960px}
+.interlude img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(1.03)}
+.interlude::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,242,236,.25),rgba(247,242,236,.55))}
+
+/* 页脚 */
+footer{position:relative;z-index:2;text-align:center;padding:50px 24px 60px;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#9a92a5;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(28px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+
+@media(max-width:900px){
+  .steps,.gen{grid-template-columns:repeat(2,1fr)}
+  .scenes{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .steps,.gen,.scenes{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .block{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="bloom"></div>
+
+<nav>
+  <div class="brand">Alphekka <b>·</b> Dream Poet</div>
+  <div class="nav-links">
+    <a href="#embedding">向量</a>
+    <a href="#generation">生成</a>
+    <a href="#scenes">应用</a>
+    <a href="#debate">讨论</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-veil"></div>
+  <div class="eyebrow">✳ ALPHEKKA · AI POET &nbsp;/&nbsp; 作业 03</div>
+  <h1>机器会<span>写诗吗？</span></h1>
+  <p class="sub">从文字变成数字，到模型预测下一个 token，再到诗句诞生。<br>一起拆开人工智能诗人的创作过程，看看它能应用在哪里，又有哪些问题值得继续讨论。</p>
+  <a class="cta" href="#embedding">开始学习 ↓</a>
+  <div class="scroll">a soft dream about language ✦</div>
+</header>
+
+<!-- 路线 -->
+<section class="block wrap" id="route">
+  <div class="block-head reveal">
+    <div class="idx">ROUTE · 路线</div>
+    <h2>诗句是怎样生成的？</h2>
+    <p class="lead">一个简化流程：文本先切成 token，转换为向量；模型学习上下文规律，然后一步步预测后续 token。</p>
+  </div>
+  <div class="steps">
+    <div class="glass step reveal"><div class="n">01</div><h3>切分 Token</h3><p>句子被拆成词元，可能是一个字、一个词或词的一部分。</p></div>
+    <div class="glass step reveal"><div class="n">02</div><h3>映射 Embedding</h3><p>每个词元从可学习的向量表中取得一串数字表示。</p></div>
+    <div class="glass step reveal"><div class="n">03</div><h3>理解上下文</h3><p>Transformer 的注意力机制让模型参考前文不同位置的信息。</p></div>
+    <div class="glass step reveal"><div class="n">04</div><h3>预测下一词元</h3><p>模型计算候选 token 的分数，选出一个接上，再重复直到停笔。</p></div>
+  </div>
+</section>
+
+<!-- 01 向量 -->
+<section class="block wrap" id="embedding">
+  <div class="block-head reveal">
+    <div class="idx">01 / 向量</div>
+    <h2>One-hot 与 Embedding</h2>
+    <p class="lead">假设词典只有“风、雨、云、猫、诗”五个词。</p>
+  </div>
+  <div class="split">
+    <div class="glass vec-card reveal">
+      <h3>One-hot：只说明身份</h3>
+      <p>每个词用和词表一样长的向量，只有一个位置为 1，其他都是 0。</p>
+      <div class="vec-row"><b>风</b><span>1 0 0 0 0</span></div>
+      <div class="vec-row"><b>雨</b><span>0 1 0 0 0</span></div>
+      <p style="margin-top:16px">它能区分词，但“风”和“雨”看起来并不比“风”和“猫”更相近；词表很大时还会很稀疏。</p>
+    </div>
+    <div class="glass vec-card reveal">
+      <h3>Embedding：学习数字坐标</h3>
+      <p>词元编号用来查表，取出一组可学习向量。下面数字只是示意。</p>
+      <div class="vec-row"><b>风</b><span>0.8, 0.2, −0.1</span></div>
+      <div class="vec-row"><b>雨</b><span>0.7, 0.3, 0.0</span></div>
+      <div class="vec-row"><b>猫</b><span>−0.2, 0.9, 0.6</span></div>
+      <p style="margin-top:16px">训练中模型会调整向量，让表示适合预测任务；相似语境里的词可能学到相近的表示。</p>
+    </div>
+  </div>
+  <div class="glass pad reveal" style="margin-top:22px">
+    <div class="note"><b>训练时发生什么？</b> 模型从文本中反复练习“给定前文，预测下一个 token”。它把自己的预测和真实后文比较，再通过反向传播调整参数。如此重复很多次，模型学到语言中常见的搭配、结构与关联。这是统计模式的学习，不等于人类亲身体验。</div>
+    <h3 style="font-family:Georgia,serif;font-weight:400;font-size:19px;color:#5d566b;margin-top:24px">互动：哪些词可能更接近？</h3>
+    <div class="tabs">
+      <div class="tab active" data-t="nature">自然意象</div>
+      <div class="tab" data-t="emotion">情绪词</div>
+      <div class="tab" data-t="mix">混合词</div>
+    </div>
+    <div class="cloud" id="cloud"></div>
+    <div class="hint">位置仅为二维示意；真实向量通常有数百或更多维度。</div>
+  </div>
+</section>
+
+<div class="interlude"><img src="dreamcore/corridor.png" alt="梦幻走廊"></div>
+
+<!-- 02 生成 -->
+<section class="block wrap" id="generation">
+  <div class="block-head reveal">
+    <div class="idx">02 / 生成</div>
+    <h2>不是一次写出整首诗</h2>
+    <p class="lead">给定提示后，模型一次预测一个 token，并把新内容接回上下文。</p>
+  </div>
+  <div class="gen">
+    <div class="glass gen-card reveal"><div class="letter">A</div><h3>提示</h3><p>“写一首关于春风的短诗”设定主题和方向。</p></div>
+    <div class="glass gen-card reveal"><div class="letter">B</div><h3>计算概率</h3><p>“春风吹过……”后面可能有“田野”“窗前”“云朵”等候选。</p></div>
+    <div class="glass gen-card reveal"><div class="letter">C</div><h3>选择并续写</h3><p>选出的词成为新上下文，再继续预测后面的词。</p></div>
+    <div class="glass gen-card reveal"><div class="letter">D</div><h3>停笔与修改</h3><p>达到结束条件后停止，人可以挑选、重写和编辑。</p></div>
+  </div>
+  <div class="glass pad reveal" style="margin-top:22px">
+    <div class="note"><b>温度与采样：</b>生成设置可以让选择更稳定或更多样。随机性高不代表质量更好；流畅也不代表内容准确、有独特经验。</div>
+  </div>
+
+  <div class="glass lab reveal" style="margin-top:26px">
+    <h3>小小诗歌实验室</h3>
+    <p class="desc">输入一个意象，观察主题如何进入短诗。此处使用词库与句式模板组合，不是神经网络生成器，只是帮助理解输入与输出关系的课堂演示。</p>
+    <div class="lab-row">
+      <input id="imageWord" type="text" placeholder="输入意象，如：月光" value="月光" />
+      <button id="genPoem">生成短诗</button>
+    </div>
+    <div class="poem" id="poem">
+      <p>月光把安静，放进窗边的杯子</p>
+      <p>一阵风经过，带来远方的回声</p>
+      <p>我沿着没有名字的小路慢慢走</p>
+      <p>把一句没说完的话，留给明天</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 应用 -->
+<section class="block wrap" id="scenes">
+  <div class="block-head reveal">
+    <div class="idx">03 / 应用</div>
+    <h2>人工智能诗人的应用场景</h2>
+    <p class="lead">下面不只列出“用在哪里”，也拆开看看每种场景里，人怎样给任务、AI 怎样参与，以及结果怎样被审核和使用。</p>
+  </div>
+  <div class="scenes">
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>写作卡壳时：灵感搭档</h3><p><b>怎么用：</b>写作者输入主题、想要的情绪、诗歌长度和已有句子；AI 给出几种开头、意象或押韵方向；作者比较后挑选、删改，再写成自己的版本。</p><div class="out">产出：一份经过作者筛选和改写的草稿。</div></div>
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>生日或毕业：个性化祝福</h3><p><b>怎么用：</b>使用者提供对象称呼、共同经历、祝福重点和语气；AI 先生成短诗草稿；本人检查事实、补进真实细节，改掉不符合关系的套话。</p><div class="out">产出：用于贺卡、纪念册或活动致辞的定制诗句。</div></div>
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>课堂上：比较与修改</h3><p><b>怎么用：</b>教师给全班同一主题，学生分别要求 AI 写不同风格；大家标出意象、节奏和重复表达，再改变一个提示条件重新生成；最后说明自己保留或删改了什么。</p><div class="out">产出：一份比较记录或经过重写的练习诗。</div></div>
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>展览或活动：观众共创</h3><p><b>怎么用：</b>观众在屏幕输入一个词，选择情绪或诗歌形式；系统把选项组合成提示发给生成模型；生成后进行内容筛查，再投屏展示，观众可继续换词重写。</p><div class="out">产出：可参与、可反复变化的现场诗句体验。</div></div>
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>歌曲、短片或游戏：文字素材</h3><p><b>怎么用：</b>创作者描述画面、角色、时长和情绪，请 AI 提供歌词、旁白或场景诗句；再按画面节奏删字、调整停顿并试读，最后由创作团队决定采用哪些句子。</p><div class="out">产出：融入歌曲、影像、游戏文本的人工筛选稿。</div></div>
+    <div class="glass scene reveal"><div class="ic">✦</div><h3>诗歌翻译：备选表达</h3><p><b>怎么用：</b>译者提供原诗、背景和希望保留的意象，请 AI 给出几种译法；双语编辑逐句核对含义、文化联想、语气与节奏，选取或重写合适表达。</p><div class="out">产出：由译者把关的翻译版本。</div></div>
+  </div>
+  <div class="note reveal" style="margin-top:22px"><b>边界说明：</b>上述场景指接入语言模型并配有相应流程的应用。网页里的小诗歌实验室是本地词库与模板演示，并没有连接真实生成模型。实际使用时要检查隐私、偏见、内容安全、训练材料、署名与版权，并遵守课堂或发布平台的规则。</div>
+</section>
+
+<!-- 04 讨论 -->
+<section class="block wrap debate" id="debate">
+  <div class="block-head reveal">
+    <div class="idx">04 / 思考</div>
+    <h2>它会取代现代诗人吗？</h2>
+    <p class="lead">AI 作诗让人们重新讨论作者、创作和诗的价值。</p>
+  </div>
+  <div class="glass reveal">
+    <div class="split">
+      <div><h3>为什么有人担心？</h3><p>AI 能快速生成流畅文字，可能影响创作者的工作与报酬；训练文本来源、模仿风格、署名和版权都值得讨论。</p></div>
+      <div><h3>为什么有人认为不能简单替代？</h3><p>诗也连接个人经历、时代处境和读者回应。AI 可以协助组织语言，但流畅表达和真实经验不是同一件事。</p></div>
+    </div>
+    <div class="big">我们熟悉古代和近代诗人，却常觉得现代诗离自己很远。<br>AI 作诗的热议能不能成为重新发现现代诗的入口？<br>一首诗最打动人的部分，能被数字完整表示吗？</div>
+    <div class="quiz">
+      <p>小测：Embedding 的主要作用是什么？</p>
+      <label><input type="radio" name="q" /> 给每个词一个互不相关的唯一编号</label>
+      <label><input type="radio" name="q" /> 把词映射成可学习的向量表示</label>
+    </div>
+  </div>
+</section>
+
+<footer>Alphekka · 课程作业宇宙 · 数值与概率均为教学示意。</footer>
+
+<script>
+/* 滚动入场 */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* 词云互动 */
+const sets={
+  nature:['风','雨','云','田野','月光','窗前','小路','河面'],
+  emotion:['安静','温柔','想念','孤独','欢喜','回声','没说完的话'],
+  mix:['杯子','列车','星号','概率','三月','火车票','旧信封']
+};
+const cloud=document.getElementById('cloud');
+function renderCloud(k){
+  cloud.innerHTML='';
+  sets[k].forEach((w,i)=>{
+    const s=document.createElement('span');
+    s.textContent=w;
+    s.style.animationDelay=(i*.06)+'s';
+    s.style.opacity=(.55+(i%3)*.15);
+    cloud.appendChild(s);
+  });
+}
+renderCloud('nature');
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  renderCloud(t.dataset.t);
+}));
+
+/* 诗歌实验室 */
+const lines=[
+  w=>`${w}把安静，放进窗边的杯子`,
+  ()=>'一阵风经过，带来远方的回声',
+  ()=>'我沿着没有名字的小路慢慢走',
+  w=>`把一句关于${w}的话，留给明天`
+];
+document.getElementById('genPoem').addEventListener('click',()=>{
+  const w=document.getElementById('imageWord').value.trim()||'月光';
+  const poem=document.getElementById('poem');
+  poem.innerHTML='';
+  lines.forEach(fn=>{const p=document.createElement('p');p.textContent=fn(w);poem.appendChild(p)});
+});
+</script>
+</body>
+</html>
